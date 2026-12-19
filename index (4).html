@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunu Xew – Événements à Dakar</title>
+<meta name="claude:search" content="Agenda des soirées, concerts et événements à Dakar, avec un design sombre inspiré des sites de nightlife : en-tête néon, liste d’événements avec dates et boutons roses, recherche, filtre par catégorie, tri et pagination. Section pour les organisateurs avec tarifs et formulaire. Les événements affichés sont des exemples.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300&display=swap">
+<style>
+:root{--pink:#f5c518;--bg:#111;--line:#4a4a4a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:#fff}
+:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.hero{position:relative;height:clamp(300px,46vh,430px);overflow:hidden;background:radial-gradient(60% 80% at 82% 15%,rgba(245,197,24,.85),transparent 60%),radial-gradient(50% 70% at 12% 30%,rgba(34,197,94,.75),transparent 60%),radial-gradient(40% 50% at 50% 100%,rgba(163,230,53,.5),transparent),linear-gradient(#06210f,#0a140c)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 150deg at 50% -25%,transparent 0 7deg,rgba(190,255,110,.32) 7.4deg,transparent 8.6deg 13deg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:radial-gradient(circle at 20px 22px,#07070c 17px,transparent 18px) 0 100%/46px 70px repeat-x,radial-gradient(circle at 14px 30px,#07070c 15px,transparent 16px) 22px 100%/60px 80px repeat-x,linear-gradient(transparent,#07070c 75%)}
+.nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,5vw,44px);background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.logo{font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none;font-style:italic}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+.nav li a{display:block;padding:4px 12px;border-radius:14px;text-decoration:none}
+.nav li a.on{background:linear-gradient(90deg,#16a34a,#eab308);color:#111;font-weight:700}
+.ht{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center;padding:0 16px}
+h1{margin:0;font-size:clamp(44px,13vw,100px);line-height:1;font-weight:900;letter-spacing:.02em;text-transform:uppercase;text-shadow:3px 0 #eab308,-3px 0 #16a34a}
+.ht p{margin:10px 0 0;font-size:clamp(16px,3.4vw,26px);font-style:italic;font-weight:300}
+.gbar{height:4px;background:linear-gradient(90deg,#16a34a,#84cc16,#facc15)}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding:30px 0 16px}
+.ctl input,.ctl select,.fm input,.fm select,textarea{background:#222;border:1px solid #444;border-radius:2px;padding:7px 10px;font-size:13px;min-width:0}
+.ctl input{flex:1;min-width:160px;max-width:260px}
+.sp{flex:1}
+.ev{display:grid;grid-template-columns:86px 76px 1fr auto;gap:12px 16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.d{font-weight:700;font-size:13px;line-height:1.3;text-transform:capitalize}
+.th{width:76px;height:76px;display:flex;align-items:center;justify-content:center;font-size:32px;border-radius:2px}
+.t{margin:0;font-size:20px;line-height:1.2;font-weight:700;text-transform:uppercase}
+.badge{display:inline-block;background:#16a34a;border-radius:10px;font-size:11px;padding:1px 9px;margin-bottom:5px}
+.loc{margin:6px 0 0;font-size:13px}
+.mo{margin:8px 0 0;font-size:13px;color:#cfcfcf}
+.btns{display:flex;flex-direction:column;gap:8px}
+.b1,.b2{display:block;text-align:center;text-decoration:none;font-size:13px;padding:6px 16px;min-width:112px;border-radius:2px;cursor:pointer}
+.b1{background:var(--pink);border:1px solid var(--pink);color:#111;font-weight:500}
+.b2{background:none;border:1px solid #fff}
+.b1:hover{background:#ffd93d}.b2:hover{background:#222}
+.band{position:relative;overflow:hidden;height:112px;margin:8px 0;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,6vw,70px);background:linear-gradient(100deg,#05341a,#15803d 45%,#ca9a04 85%);font-size:clamp(15px,3vw,24px);font-style:italic;font-weight:300}
+.band::after{content:"";position:absolute;right:6%;top:-10%;bottom:-10%;width:80px;background:#000;transform:skewX(-30deg);box-shadow:130px 0 #000}
+.band b{font-style:normal;font-size:28px;border:2px solid #fff;padding:0 6px;line-height:1.3}
+.pg{display:flex;justify-content:center;gap:10px;padding:22px 0 40px;border-top:1px solid var(--line)}
+.pg button{width:26px;height:26px;border-radius:50%;border:1px solid #666;background:none;font-size:12px;cursor:pointer}
+.pg button[aria-current="true"]{background:var(--pink);border-color:var(--pink);color:#111}
+.empty{padding:28px 0;color:#bbb;border-top:1px solid var(--line)}
+.org{background:#0a0a0a;padding:56px 0}
+.org h2{margin:0 0 6px;font-size:28px;font-weight:900;text-transform:uppercase}
+.org h3{margin:30px 0 4px;font-size:18px}
+.org .s{margin:0;color:#bbb;max-width:60ch}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0}
+.plan{border:1px solid #444;padding:14px 16px;font-size:14px}
+.plan h4{margin:0 0 4px;font-size:16px}.plan .pr{margin:0 0 6px;font-weight:700;color:#f5d84a}.plan p{margin:0;color:#bbb}
+.cta{display:inline-block;background:var(--pink);color:#111;border:0;border-radius:2px;padding:9px 18px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.cta:hover{background:#ffd93d}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0}
+.fm label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#bbb}
+.fm input,.fm select{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.admin{display:none}.show-admin button.admin{display:inline-block}.show-admin div.admin{display:block}
+textarea{width:100%;font:13px/1.4 ui-monospace,Consolas,monospace}
+footer{background:#000;padding:44px 0 24px;font-size:13px}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+footer h5{margin:0 0 10px;font-size:14px;font-weight:700;text-transform:uppercase}
+footer p{margin:0 0 6px;color:#ddd}footer a{display:block;margin-bottom:6px;color:#ddd}
+.cp{text-align:center;border-top:1px solid #222;margin-top:34px;padding-top:18px;color:#ddd}
+@media (max-width:640px){.ev{grid-template-columns:62px 1fr}.th{display:none}.btns{grid-column:1/-1;flex-direction:row}.btns>*{flex:1}.nav ul li:nth-child(n+3){display:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<nav class="nav" aria-label="Navigation">
+<a class="logo" href="#top">Sunu Xew</a>
+<ul><li><a class="on" href="#liste">Événements</a></li><li><a href="#organisateurs">Organisateurs</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+<div class="ht"><h1>Événements</h1><p>Les nuits de Dakar, au même endroit</p></div>
+</header>
+<div class="gbar"></div>
+<main class="wrap" id="liste">
+<div class="ctl">
+<input id="q" type="search" placeholder="Rechercher un événement" aria-label="Rechercher un événement">
+<select id="fc0" aria-label="Catégorie"><option value="">Toutes les catégories</option></select>
+<span class="sp"></span>
+<select id="so" aria-label="Trier"><option value="a">Plus proches</option><option value="d">Plus lointains</option></select>
+</div>
+<div id="out"></div>
+<nav class="pg" id="pg" aria-label="Pages"></nav>
+</main>
+<section class="org" id="organisateurs"><div class="wrap">
+<h2>Tu organises un événement ?</h2>
+<p class="s">Publie-le sur Sunu Xew et touche les gens qui cherchent quoi faire à Dakar.</p>
+<div class="plans">
+<div class="plan"><h4>Publication</h4><p class="pr">Gratuit</p><p>Ton événement apparaît dans la liste avec ses infos.</p></div>
+<div class="plan"><h4>À la une</h4><p class="pr">10 000 FCFA par semaine</p><p>En haut de la liste, avec un badge, pendant 7 jours.</p></div>
+<div class="plan"><h4>Abonnement organisateur</h4><p class="pr">20 000 FCFA par mois</p><p>Autant d’événements que tu veux, tous à la une.</p></div>
+</div>
+<a class="cta" href="https://wa.me/221709752710?text=Bonjour%2C%20je%20veux%20publier%20un%20%C3%A9v%C3%A9nement%20sur%20Sunu%20Xew" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
+<h3>Proposer un événement</h3>
+<p class="s">Remplis les infos : le message arrive prêt à l’emploi sur notre WhatsApp.</p>
+<form id="ef" autocomplete="off">
+<div class="fm">
+<label>Nom<input name="n" required></label>
+<label>Date<input name="d" type="date" required></label>
+<label>Heure<input name="h" type="time" required></label>
+<label>Catégorie<select name="c" id="fc"></select></label>
+<label>Quartier<input name="l" required></label>
+<label>Lieu<input name="v" required></label>
+<label>Prix<input name="p" placeholder="Gratuit ou 5 000 FCFA" required></label>
+</div>
+<div class="row"><button class="cta" type="submit">Envoyer par WhatsApp</button><button class="cta admin" type="button" id="add">Ajouter à la liste</button></div>
+</form>
+<div class="admin"><p class="s" style="margin:14px 0 4px">Code à coller dans <code>EVENTS</code> du fichier index.html :</p><textarea id="code" rows="4" readonly></textarea></div>
+</div></section>
+<footer id="contact"><div class="wrap">
+<div class="fc">
+<div><h5>Contact</h5><p>WhatsApp : +221 70 975 27 10</p></div>
+<div><h5>Reste informé</h5><p>Reçois les événements du week-end chaque jeudi.</p><a class="cta" style="display:inline-block;margin-top:4px" href="https://wa.me/221709752710?text=Bonjour%2C%20je%20veux%20recevoir%20les%20%C3%A9v%C3%A9nements%20du%20week-end" target="_blank" rel="noopener">M’abonner sur WhatsApp</a></div>
+<div><h5>Liens rapides</h5><a href="#organisateurs">Publier un événement</a><a href="#organisateurs">Tarifs</a></div>
+</div>
+<p class="cp">© Sunu Xew 2026. Les événements et les tarifs affichés sont des exemples.</p>
+</div></footer>
+<script>
+var CATS={"Concert":["#15803d,#84cc16","🎤"],"Soirée":["#ca8a04,#16a34a","🪩"],"Culture":["#0f766e,#65a30d","🎨"],"Sport":["#eab308,#15803d","⚽"],"Tech":["#166534,#facc15","💻"],"Food":["#a3e635,#ca8a04","🍽️"]};
+var EVENTS=[
+{n:"Soirée mbalax live",d:"2026-12-19",h:"22:00",c:"Concert",l:"Plateau",v:"Club de la Place",p:"5 000 FCFA",f:1},
+{n:"Marché des créateurs",d:"2026-12-20",h:"10:00",c:"Culture",l:"Almadies",v:"Village des Arts",p:"Gratuit"},
+{n:"Footing de la Corniche",d:"2026-12-20",h:"07:00",c:"Sport",l:"Corniche",v:"Monument de la Renaissance",p:"Gratuit"},
+{n:"Meetup développeurs",d:"2026-12-22",h:"18:30",c:"Tech",l:"Mermoz",v:"Espace de coworking",p:"Gratuit"},
+{n:"Exposition d’art contemporain",d:"2026-12-23",h:"11:00",c:"Culture",l:"Plateau",v:"Galerie du centre-ville",p:"2 000 FCFA"},
+{n:"Afterwork rooftop",d:"2026-12-24",h:"19:00",c:"Soirée",l:"Mermoz",v:"Rooftop d’hôtel",p:"3 000 FCFA"},
+{n:"Festival street food",d:"2026-12-26",h:"12:00",c:"Food",l:"Ouakam",v:"Esplanade",p:"Entrée libre"},
+{n:"Concert jazz au coucher du soleil",d:"2026-12-27",h:"18:00",c:"Concert",l:"Ngor",v:"Terrasse sur la plage",p:"7 500 FCFA"},
+{n:"Tournoi de beach-volley",d:"2026-12-28",h:"09:00",c:"Sport",l:"Ngor",v:"Plage de Ngor",p:"Gratuit"},
+{n:"Réveillon sur la plage",d:"2026-12-31",h:"21:00",c:"Soirée",l:"Almadies",v:"Plage privée",p:"15 000 FCFA"}
+];
+var PER=5,st={q:"",c:"",s:"a",p:1},adm=false,WA="https://wa.me/221709752710?text=";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(d){var x=new Date(d+"T12:00:00");return x.toLocaleDateString("fr-FR",{weekday:"short"})+"<br>"+x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+"<br>"+x.getFullYear()}
+function list(){var q=st.q.toLowerCase();return EVENTS.map(function(e,i){e.i=i;return e}).filter(function(e){return (!st.c||e.c===st.c)&&(!q||(e.n+" "+e.v+" "+e.l+" "+e.c).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){var k=(b.f||0)-(a.f||0);if(k)return k;return (a.d+a.h<b.d+b.h?-1:1)*(st.s==="a"?1:-1)})}
+function row(e){var k=CATS[e.c];
+return '<article class="ev"><div class="d">'+fd(e.d)+'</div><div class="th" aria-hidden="true" style="background:linear-gradient(135deg,'+k[0]+')">'+k[1]+'</div><div>'+(e.f?'<span class="badge">À la une</span><br>':'')+'<h2 class="t">'+esc(e.n)+'</h2><p class="loc">📍 '+esc(e.l)+' • '+e.h+'</p><p class="mo" hidden>'+esc(e.v)+' • '+esc(e.c)+' • '+esc(e.p)+'</p></div><div class="btns"><a class="b1" target="_blank" rel="noopener" href="'+WA+encodeURIComponent("Bonjour, je veux réserver pour "+e.n+" ("+e.d+")")+'">Réserver</a><button class="b2" type="button" data-more>Plus d’infos</button></div></article>'}
+function render(){var L=list(),o=document.getElementById("out"),n=Math.max(1,Math.ceil(L.length/PER));if(st.p>n)st.p=n;
+var P=L.slice((st.p-1)*PER,st.p*PER);
+if(!P.length){o.innerHTML='<p class="empty">Aucun événement ne correspond. Essaie un autre mot ou retire le filtre.</p>'}
+else{var h=P.map(row);if(h.length>3)h.splice(3,0,'<div class="band" aria-hidden="true"><b>♫</b><b>🎧</b><span>les nuits de Dakar, au même endroit</span></div>');o.innerHTML=h.join("")}
+var g="";if(n>1)for(var i=1;i<=n;i++)g+='<button type="button" data-p="'+i+'" aria-label="Page '+i+'"'+(i===st.p?' aria-current="true"':'')+'>'+i+'</button>';
+document.getElementById("pg").innerHTML=g}
+document.getElementById("out").addEventListener("click",function(ev){var b=ev.target.closest("[data-more]");if(!b)return;var m=b.closest(".ev").querySelector(".mo");m.hidden=!m.hidden;b.textContent=m.hidden?"Plus d’infos":"Moins d’infos"});
+document.getElementById("pg").addEventListener("click",function(ev){var b=ev.target.closest("[data-p]");if(!b)return;st.p=+b.getAttribute("data-p");render();document.getElementById("liste").scrollIntoView()});
+document.getElementById("q").addEventListener("input",function(ev){st.q=ev.target.value;st.p=1;render()});
+document.getElementById("so").addEventListener("change",function(ev){st.s=ev.target.value;render()});
+var f0=document.getElementById("fc0"),fc=document.getElementById("fc");
+Object.keys(CATS).forEach(function(c){[f0,fc].forEach(function(s){var o=document.createElement("option");o.value=c;o.textContent=c;s.appendChild(o)})});
+f0.addEventListener("change",function(){st.c=f0.value;st.p=1;render()});
+function sync(){if(location.hash==="#admin")adm=true;document.documentElement.classList.toggle("show-admin",adm)}
+sync();window.addEventListener("hashchange",sync);
+function val(){var f=document.getElementById("ef"),g=function(k){return f.elements[k].value.trim()};return {n:g("n"),d:g("d"),h:g("h"),c:g("c"),l:g("l"),v:g("v"),p:g("p")}}
+document.getElementById("ef").addEventListener("submit",function(ev){ev.preventDefault();var e=val();var m="Nouvel événement sur Sunu Xew\nNom : "+e.n+"\nDate : "+e.d+" à "+e.h+"\nCatégorie : "+e.c+"\nQuartier : "+e.l+"\nLieu : "+e.v+"\nPrix : "+e.p;window.open(WA+encodeURIComponent(m),"_blank")});
+document.getElementById("add").addEventListener("click",function(){var f=document.getElementById("ef");if(!f.reportValidity())return;var e=val();EVENTS.push(e);document.getElementById("code").value+=JSON.stringify(e)+",\n";f.reset();render()});
+render();
+</script>
+</body>
+</html>
