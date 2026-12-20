@@ -112,6 +112,7 @@ footer p{margin:0 0 6px;color:#ddd}footer a{display:block;margin-bottom:6px;colo
 <label>Quartier<input name="l" required></label>
 <label>Lieu<input name="v" required></label>
 <label>Prix<input name="p" placeholder="Gratuit ou 5 000 FCFA" required></label>
+<label>WhatsApp pour réserver (facultatif)<input name="w" placeholder="221 77 000 00 00 ou lien"></label>
 </div>
 <div class="row"><button class="cta" type="submit">Envoyer par WhatsApp</button><button class="cta admin" type="button" id="add">Ajouter à la liste</button></div>
 </form>
@@ -143,8 +144,9 @@ var PER=5,st={q:"",c:"",s:"a",p:1},adm=false,WA="https://wa.me/221709752710?text
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fd(d){var x=new Date(d+"T12:00:00");return x.toLocaleDateString("fr-FR",{weekday:"short"})+"<br>"+x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+"<br>"+x.getFullYear()}
 function list(){var q=st.q.toLowerCase();return EVENTS.map(function(e,i){e.i=i;return e}).filter(function(e){return (!st.c||e.c===st.c)&&(!q||(e.n+" "+e.v+" "+e.l+" "+e.c).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){var k=(b.f||0)-(a.f||0);if(k)return k;return (a.d+a.h<b.d+b.h?-1:1)*(st.s==="a"?1:-1)})}
+function bk(e){var m=encodeURIComponent("Bonjour, je veux réserver pour "+e.n+" ("+e.d+")");if(!e.w)return WA+m;if(/^https?:/.test(e.w))return e.w;return "https://wa.me/"+e.w.replace(/\D/g,"")+"?text="+m}
 function row(e){var k=CATS[e.c];
-return '<article class="ev"><div class="d">'+fd(e.d)+'</div><div class="th" aria-hidden="true" style="background:linear-gradient(135deg,'+k[0]+')">'+k[1]+'</div><div>'+(e.f?'<span class="badge">À la une</span><br>':'')+'<h2 class="t">'+esc(e.n)+'</h2><p class="loc">📍 '+esc(e.l)+' • '+e.h+'</p><p class="mo" hidden>'+esc(e.v)+' • '+esc(e.c)+' • '+esc(e.p)+'</p></div><div class="btns"><a class="b1" target="_blank" rel="noopener" href="'+WA+encodeURIComponent("Bonjour, je veux réserver pour "+e.n+" ("+e.d+")")+'">Réserver</a><button class="b2" type="button" data-more>Plus d’infos</button></div></article>'}
+return '<article class="ev"><div class="d">'+fd(e.d)+'</div><div class="th" aria-hidden="true" style="background:linear-gradient(135deg,'+k[0]+')">'+k[1]+'</div><div>'+(e.f?'<span class="badge">À la une</span><br>':'')+'<h2 class="t">'+esc(e.n)+'</h2><p class="loc">📍 '+esc(e.l)+' • '+e.h+'</p><p class="mo" hidden>'+esc(e.v)+' • '+esc(e.c)+' • '+esc(e.p)+'</p></div><div class="btns"><a class="b1" target="_blank" rel="noopener" href="'+esc(bk(e))+'">Réserver</a><button class="b2" type="button" data-more>Plus d’infos</button></div></article>'}
 function render(){var L=list(),o=document.getElementById("out"),n=Math.max(1,Math.ceil(L.length/PER));if(st.p>n)st.p=n;
 var P=L.slice((st.p-1)*PER,st.p*PER);
 if(!P.length){o.innerHTML='<p class="empty">Aucun événement ne correspond. Essaie un autre mot ou retire le filtre.</p>'}
@@ -160,8 +162,8 @@ Object.keys(CATS).forEach(function(c){[f0,fc].forEach(function(s){var o=document
 f0.addEventListener("change",function(){st.c=f0.value;st.p=1;render()});
 function sync(){if(location.hash==="#admin")adm=true;document.documentElement.classList.toggle("show-admin",adm)}
 sync();window.addEventListener("hashchange",sync);
-function val(){var f=document.getElementById("ef"),g=function(k){return f.elements[k].value.trim()};return {n:g("n"),d:g("d"),h:g("h"),c:g("c"),l:g("l"),v:g("v"),p:g("p")}}
-document.getElementById("ef").addEventListener("submit",function(ev){ev.preventDefault();var e=val();var m="Nouvel événement sur Sunu Xew\nNom : "+e.n+"\nDate : "+e.d+" à "+e.h+"\nCatégorie : "+e.c+"\nQuartier : "+e.l+"\nLieu : "+e.v+"\nPrix : "+e.p;window.open(WA+encodeURIComponent(m),"_blank")});
+function val(){var f=document.getElementById("ef"),g=function(k){return f.elements[k].value.trim()};var r={n:g("n"),d:g("d"),h:g("h"),c:g("c"),l:g("l"),v:g("v"),p:g("p")};if(g("w"))r.w=g("w");return r}
+document.getElementById("ef").addEventListener("submit",function(ev){ev.preventDefault();var e=val();var m="Nouvel événement sur Sunu Xew\nNom : "+e.n+"\nDate : "+e.d+" à "+e.h+"\nCatégorie : "+e.c+"\nQuartier : "+e.l+"\nLieu : "+e.v+"\nPrix : "+e.p+(e.w?"\nRéservation : "+e.w:"");window.open(WA+encodeURIComponent(m),"_blank")});
 document.getElementById("add").addEventListener("click",function(){var f=document.getElementById("ef");if(!f.reportValidity())return;var e=val();EVENTS.push(e);document.getElementById("code").value+=JSON.stringify(e)+",\n";f.reset();render()});
 render();
 </script>
